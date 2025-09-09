@@ -30,7 +30,7 @@
 
         <!-- Documento -->
         <q-expansion-item icon="description" label="Documento" dense-toggle>
-          <q-item clickable v-ripple to="/document/view">
+          <q-item clickable v-ripple to="/document">
             <q-item-section>Visualizar</q-item-section>
           </q-item>
           <q-item clickable v-ripple to="/document/types">

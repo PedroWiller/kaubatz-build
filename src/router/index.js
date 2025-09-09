@@ -34,7 +34,7 @@ const router = createRouter({
       path: '/',
       component: Menu,
       children: [
-        { path: '/documentType', component: DocumentTypeView },
+        { path: '/document', component: DocumentTypeView },
       ]
     },
     {
