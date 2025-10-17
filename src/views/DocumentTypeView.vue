@@ -1,16 +1,16 @@
 <template>
   <div class="q-pa-md">
-    <h2 class="text-h5 q-mb-md">Lista de Empresas</h2>
-    <company-table :rows="rows" :columns="columns" :action-buttons="buttons" :loading="loading" />
+    <h2 class="text-h5 q-mb-md">Tipos de Documentos</h2>
+    <documentTable :rows="rows" :columns="columns" :action-buttons="buttons" :loading="loading" />
     <div class="q-mt-md flex q-gutter-sm">
-      <q-btn color="positive" label="Novo" @click="newCompany" />
+      <q-btn color="positive" label="Novo" @click="newDocumentType" />
     </div>
   </div>
 </template>
 
 <script setup>
   import { ref, onMounted } from 'vue'
-  import CompanyTable from '../components/Table.vue'
+  import documentTable from '../components/Table.vue'
   import router from '../router'
   import { getCompanies } from '../service/companyService.js'
 
@@ -25,44 +25,23 @@
   ]
 
   const buttons = [
-    { label: 'Editar', color: 'warning', icon: 'edit', handler: editCompany, tooltip: 'Ver detalhes da empresa' },
-    ]
+    { label: 'Editar', color: 'warning', icon: 'edit', handler: editDocumentType, tooltip: 'Ver detalhes do tipo de documento' },
+  ]
 
-  const newCompany = () => router.push('/company-form')
+  const newDocumentType = () => router.push('/document/type/form')
 
-  async function fetchCompanies() {
+  async function fetchDocumentTypes() {
     loading.value = true
     rows.value = await getCompanies()
     loading.value = false
   }
 
-  async function editCompany(row) {
-    router.push({
-      path: '/company-form', query: {
-        mode: 'edit',
-        id: row.id,
-      }
-    })
-  }
+  async function editDocumentType(params) {
 
-  async function viewCompany(row) {
-    router.push({
-      path: '/company-form', query: {
-        mode: 'view',
-        id: row.id,
-      }
-    })
-  }
-
-  async function deleteCompany(row) {
-    loading.value = true
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    rows.value = rows.value.filter(item => item.id !== row.id)
-    loading.value = false
   }
 
   onMounted(() => {
-    fetchCompanies();
+    fetchDocumentTypes();
   });
 
 </script>

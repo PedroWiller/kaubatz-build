@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <h2 class="text-h5 q-mb-md">Lista de Imoveis</h2>
+    <h2 class="text-h5 q-mb-md">Imóveis</h2>
     <property-table :rows="rows" :columns="columns" :action-buttons="buttons" :loading="loading" />
     <div class="q-mt-md flex q-gutter-sm">
       <q-btn color="positive" label="Novo" @click="newProperty" />

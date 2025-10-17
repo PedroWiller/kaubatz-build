@@ -22,19 +22,22 @@
 import { ref } from 'vue';
 import { Notify } from 'quasar'
 import { useRouter } from 'vue-router'
+import { useAuth } from '../auth/useAuth';
 
 const username = ref('');
 const password = ref('');
 const errorMessage = ref('');
 const router = useRouter()
 
-const postLogin = () => {
+const postLogin = async () => {
   try {
     if (!username.value || !password.value) {
       throw new Error('Preencha Usuário e Senha!')
     }
 
-    if (username.value === '123' && password.value === '123') {
+   const resp = await useAuth().login({username: username.value, password: password.value})
+
+    if (resp.data.token) {
       errorMessage.value = ''
       router.push('/')
     } else {
